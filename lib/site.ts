@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { seoDescription, seoTitle } from "./seo-text.ts";
 
 export const SITE_NAME = "¿Cómo sabemos lo que sabemos?";
 export const SITE_DESCRIPTION = "Historia profunda del cosmos, la Tierra, la vida, la humanidad, las civilizaciones y la medicina con cada cadena de inferencia visible.";
@@ -27,23 +28,27 @@ export function createPageMetadata({
 }): Metadata {
   const canonical = absoluteUrl(pathname);
   const imageUrl = absoluteUrl(image);
+  // <title> y description para buscadores en rango (lib/seo-text.ts); og/twitter
+  // conservan el título completo, que las tarjetas sí muestran entero.
+  const fitted = seoTitle(title, SITE_NAME);
+  const metaDescription = seoDescription(description);
   return {
-    title,
-    description,
+    title: fitted.withTemplate ? fitted.text : { absolute: fitted.text },
+    description: metaDescription,
     alternates: { canonical },
     openGraph: {
       type,
       locale: "es_MX",
       siteName: SITE_NAME,
       title,
-      description,
+      description: metaDescription,
       url: canonical,
       images: [{ url: imageUrl, width: 1672, height: 941, alt: `Portada editorial de ${title}` }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: metaDescription,
       images: [imageUrl],
     },
   };

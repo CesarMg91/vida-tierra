@@ -53,7 +53,8 @@ const plexMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+  // El default de la portada sumaba 29 car. (mínimo 30): se le agrega de qué trata.
+  title: { default: `${SITE_NAME} Historia profunda de la Tierra`, template: `%s — ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   authors: [{ name: AUTHOR_NAME, url: REPOSITORY_URL }],
