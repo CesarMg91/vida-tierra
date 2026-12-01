@@ -64,4 +64,11 @@ test("summarize: una línea por reporte, sin query ni saltos de línea", () => {
 
   assert.deepEqual(summarize({ nada: true }), []);
   assert.deepEqual(summarize(null), []);
+  // Campos ausentes o de otro tipo: guiones, nunca una excepción.
+  assert.deepEqual(summarize({ "csp-report": {} }), ["[csp] - - -"]);
+  assert.deepEqual(summarize({ "csp-report": { "effective-directive": 7, "blocked-uri": 3 } }), ["[csp] - - -"]);
+  // Reporting API: elementos sin `body` se ignoran y hay tope de 20.
+  assert.deepEqual(summarize([{}, { type: "x" }]), []);
+  const many = Array.from({ length: 30 }, () => ({ body: { effectiveDirective: "img-src", blockedURL: "data", documentURL: "x" } }));
+  assert.equal(summarize(many).length, 20);
 });
