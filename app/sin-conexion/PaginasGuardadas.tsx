@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { etiquetaDeRuta, PREFIJO_CACHE, tituloDeHtml } from "../../lib/pwa";
+import { etiquetaDeRuta, PAGINA_SIN_CONEXION, PREFIJO_CACHE, tituloDeHtml } from "../../lib/pwa";
 import estilos from "./sin-conexion.module.css";
 
 type Guardada = { ruta: string; titulo: string };
@@ -33,7 +33,8 @@ async function leerTitulo(res: Response, ruta: string): Promise<string> {
 
 async function listarGuardadas(): Promise<Guardada[]> {
   const nombres = (await caches.keys()).filter((n) => n.startsWith(PREFIJO_CACHE) && n.endsWith("-paginas"));
-  const vistas = new Set<string>();
+  // Esta misma página no se ofrece como lectura guardada.
+  const vistas = new Set<string>([PAGINA_SIN_CONEXION]);
   const resultado: Guardada[] = [];
   // La portada se guarda al instalar (caché base), no entre las leídas.
   if (await caches.match(new URL("/", location.origin).href)) {
