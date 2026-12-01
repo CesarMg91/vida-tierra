@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import PrivacyAnalytics from "../components/PrivacyAnalytics";
+import ServiceWorkerRegister from "../components/ServiceWorkerRegister";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import StructuredData from "../components/StructuredData";
@@ -133,6 +134,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <main id="contenido" className="site-main">{children}</main>
         <SiteFooter />
         {process.env.VERCEL ? <PrivacyAnalytics /> : null}
+        {process.env.VERCEL ? <ServiceWorkerRegister /> : null}
       </body>
     </html>
   );

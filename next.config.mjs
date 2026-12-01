@@ -51,6 +51,14 @@ const nextConfig = {
           { key: "Content-Security-Policy-Report-Only", value: CSP },
         ],
       },
+      {
+        // El service worker nunca se cachea (si no, una versión vieja se queda pegada) y controla todo el sitio.
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
     ];
   },
 };

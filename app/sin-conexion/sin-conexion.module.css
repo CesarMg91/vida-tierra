@@ -1,0 +1,9 @@
+.icono { width: 0.8em; height: 0.8em; margin-right: 0.2em; vertical-align: -0.05em; color: var(--copper-light); }
+.guardadas { max-width: 49rem; }
+.guardadas h2 { margin: 0 0 0.4rem; font-weight: 400; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.nota { margin: 0 0 1.2rem; color: var(--ink-muted); font-size: 0.95rem; }
+.lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.lista li { border-bottom: 1px solid var(--line); }
+.lista a { display: block; padding: 0.8rem 0.2rem; text-decoration: none; }
+.lista a:hover, .lista a:focus-visible { color: var(--copper-light); }
+.ruta { display: block; color: var(--ink-muted); font-family: var(--font-plex-mono), Consolas, monospace; font-size: 0.74rem; }
