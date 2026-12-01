@@ -13,6 +13,7 @@ desktop.ini
 !.env.example
 _privado/
 _borradores_locales/
+.claude/settings.local.json
 
 # Datos o binarios pesados: documentar su origen en SOURCES.md
 *.zip

@@ -147,7 +147,9 @@ const sanitizeSchema = {
   attributes: {
     ...defaultSchema.attributes,
     "*": [...(defaultSchema.attributes?.["*"] ?? []), "id", "title", ["className", /^[A-Za-z0-9 _-]+$/]],
-    a: [...(defaultSchema.attributes?.a ?? []), "target", "rel"],
+    // Sin `target`: un `target=_blank` sin `rel=noopener` abre la puerta al
+    // tabnabbing, y ningún .md lo usa (auditoría 1-dic, B1).
+    a: [...(defaultSchema.attributes?.a ?? []), "rel"],
     img: [...(defaultSchema.attributes?.img ?? []), "loading", "decoding", "width", "height"],
   },
 };
