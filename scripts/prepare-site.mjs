@@ -41,6 +41,24 @@ function copyDir(src, dest) {
 copyDir(SRC, DEST);
 console.log(`prepare-site: ${copied} archivos copiados, ${skipped} sin cambios -> public/assets/`);
 
+// Las portadas (hero-*.png) pesan ~1.8 MB: WhatsApp y X no muestran una vista
+// previa tan pesada. Cada una tiene su versión para compartir de 1200x630 en JPG
+// (~110 KB) en public/og/, que es la que usa createPageMetadata (lib/site.ts).
+const { default: sharp } = await import("sharp");
+const VISUALES = path.join(SRC, "visuales");
+const OG_DIR = path.join(ROOT, "public", "og");
+fs.mkdirSync(OG_DIR, { recursive: true });
+let ogMade = 0;
+for (const name of fs.existsSync(VISUALES) ? fs.readdirSync(VISUALES) : []) {
+  if (!/^hero-.+\.png$/.test(name)) continue;
+  const s = path.join(VISUALES, name);
+  const d = path.join(OG_DIR, name.replace(/\.png$/, ".jpg"));
+  if (fs.existsSync(d) && fs.statSync(d).mtimeMs >= fs.statSync(s).mtimeMs) continue;
+  await sharp(s).resize(1200, 630, { fit: "cover", position: "centre" }).jpeg({ quality: 82, mozjpeg: true }).toFile(d);
+  ogMade++;
+}
+console.log(`prepare-site: ${ogMade} imágenes para compartir nuevas -> public/og/`);
+
 const { buildPublicData, writeGeneratedContent, writePublicData } = await import("./public-data-core.mjs");
 const publicData = buildPublicData();
 writePublicData(publicData);

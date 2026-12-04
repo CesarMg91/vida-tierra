@@ -9,6 +9,17 @@ export const AUTHOR_NAME = "Cesar Mendez";
 export const REPOSITORY_URL = "https://github.com/CesarMg91/vida-tierra";
 export const DEFAULT_OG_IMAGE = "/assets/visuales/hero-historia-profunda.png";
 
+/**
+ * Share image for a page. The editorial hero PNGs (assets/visuales/hero-*.png)
+ * weigh ~1.8 MB, too heavy for WhatsApp and X previews; prepare-site writes a
+ * 1200x630 JPG of each to public/og/. Any other image is used as is.
+ */
+export function shareImage(image: string = DEFAULT_OG_IMAGE): { url: string; width?: number; height?: number } {
+  const hero = /^\/assets\/visuales\/(hero-[^/]+)\.png$/.exec(image);
+  if (hero) return { url: absoluteUrl(`/og/${hero[1]}.jpg`), width: 1200, height: 630 };
+  return { url: absoluteUrl(image) };
+}
+
 export function absoluteUrl(pathname = "/") {
   return new URL(pathname, `${SITE_URL}/`).toString();
 }
@@ -27,7 +38,7 @@ export function createPageMetadata({
   type?: "website" | "article";
 }): Metadata {
   const canonical = absoluteUrl(pathname);
-  const imageUrl = absoluteUrl(image);
+  const share = shareImage(image);
   // <title> y description para buscadores en rango (lib/seo-text.ts); og/twitter
   // conservan el título completo, que las tarjetas sí muestran entero.
   const fitted = seoTitle(title, SITE_NAME);
@@ -43,13 +54,13 @@ export function createPageMetadata({
       title,
       description: metaDescription,
       url: canonical,
-      images: [{ url: imageUrl, width: 1672, height: 941, alt: `Portada editorial de ${title}` }],
+      images: [{ ...share, alt: `Portada editorial de ${title}` }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: metaDescription,
-      images: [imageUrl],
+      images: [share.url],
     },
   };
 }

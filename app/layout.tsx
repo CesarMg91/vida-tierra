@@ -11,7 +11,7 @@ import StructuredData from "../components/StructuredData";
 import {
   absoluteUrl,
   AUTHOR_NAME,
-  DEFAULT_OG_IMAGE,
+  shareImage,
   REPOSITORY_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -71,13 +71,13 @@ export const metadata: Metadata = {
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: absoluteUrl("/"),
-    images: [{ url: absoluteUrl(DEFAULT_OG_IMAGE), width: 1672, height: 941, alt: "Historia profunda del cosmos, la Tierra, la vida y la humanidad" }],
+    images: [{ ...shareImage(), alt: "Historia profunda del cosmos, la Tierra, la vida y la humanidad" }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_NAME,
     description: SITE_DESCRIPTION,
-    images: [absoluteUrl(DEFAULT_OG_IMAGE)],
+    images: [shareImage().url],
   },
   robots: { index: true, follow: true },
   // Search Console: propiedad de la cuenta de servicio de Méndez Labs (seo-mendez-labs@).
