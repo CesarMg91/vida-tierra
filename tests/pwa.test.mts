@@ -317,7 +317,11 @@ test("las cabeceras de /sw.js no admiten caché y dan alcance a todo el sitio", 
   const valor = (k: string) => sw.headers.find((h) => h.key === k)?.value;
   assert.equal(valor("Cache-Control"), "no-cache, no-store, must-revalidate");
   assert.equal(valor("Service-Worker-Allowed"), "/");
-  const csp = reglas.flatMap((r) => r.headers).find((h) => h.key === "Content-Security-Policy-Report-Only");
+  const cabeceras = reglas.flatMap((r) => r.headers);
+  assert.equal(cabeceras.some((h) => h.key === "Content-Security-Policy-Report-Only"), false);
+  const csp = cabeceras.find((h) => h.key === "Content-Security-Policy");
+  assert.doesNotMatch(csp!.value, /unsafe-eval/);
+  assert.match(csp!.value, /report-uri \/api\/csp-report/);
   assert.match(csp!.value, /worker-src 'self' blob:/);
   assert.match(csp!.value, /connect-src 'self'/);
 });

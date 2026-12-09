@@ -1,10 +1,10 @@
 /**
- * CSP en modo aviso (auditoría 1-dic, M1): el Markdown se pinta con
- * dangerouslySetInnerHTML y hoy sólo lo protege rehype-sanitize. El sitio sólo
- * carga lo suyo (fuentes locales, Vercel Analytics y Speed Insights por
- * /_vercel). Los navegadores mandan lo que bloquearía a /api/csp-report, que
- * deja una línea `[csp]` en los logs de Vercel. Tras una semana sin líneas,
- * pasar a `Content-Security-Policy` (obligatoria).
+ * CSP obligatoria (auditoría 1-dic, M1; Report-Only del 1 al 8-dic sin una sola
+ * línea `[csp]`, y en el navegador las páginas sólo cargan del mismo origen):
+ * el Markdown se pinta con dangerouslySetInnerHTML y rehype-sanitize ya no es la
+ * única barrera. El sitio sólo carga lo suyo (fuentes locales, Vercel Analytics y
+ * Speed Insights por /_vercel). Lo que bloquee llega a /api/csp-report, que deja
+ * una línea `[csp]` en los logs de Vercel.
  */
 const CSP = [
   "default-src 'self'",
@@ -48,7 +48,7 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-          { key: "Content-Security-Policy-Report-Only", value: CSP },
+          { key: "Content-Security-Policy", value: CSP },
         ],
       },
       {
